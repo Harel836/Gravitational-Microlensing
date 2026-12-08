@@ -58,4 +58,9 @@ errorbar(x, y_m, sigma_y_m, 'LineStyle', 'none')
 y = a * x.^2 + b * x + c;
 plot(x, y, 'Color','b')
 
+xlabel('t(days)')
+ylabel('I/I*')
+title('The magnitude as a function of time')
+grid on
+
 hold off
