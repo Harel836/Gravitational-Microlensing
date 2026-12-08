@@ -1,0 +1,27 @@
+data = load("data.dat");
+
+for i = a
+    disp(i)
+ 
+
+T_JD = data(:,1);
+m = data(:,2);
+sigma_m = data(:,3);
+m_0 = 20.479;
+sigma_m_0 = 0.008;
+
+m_tot = m_0 - m;
+sigma_m_tot = sigma_m + sigma_m_0;
+
+% makes a figure of m_0-m as a function of T_JD with error sigma_m_tot
+% errorbar(T_JD, m_tot, sigma_m_tot);
+
+% using I/I_0 = 10^(0.4 m_tot)
+I_nor = 10 .^ (0.4 .* m_tot);
+
+% error calculation for I_nor
+dI_dm_tot = 0.4/log(10) .* I_nor;
+sigma_I = abs(dI_dm_tot) .* sigma_m_tot;
+
+% makes a figure of I/I_0 as a function of T_JD with error sigma_I
+errorbar(T_JD, I_nor, sigma_I);
