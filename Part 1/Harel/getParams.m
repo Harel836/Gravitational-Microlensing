@@ -1,4 +1,4 @@
-function [a, b, c, sigma_a, sigma_b, sigma_c] = getParams(x, y, sigma_y)
+function [a,b,c,sigma_a,sigma_b,sigma_c,chi] = getParams(x, y, sigma_y)
     %{
     x: the exact known x values
     y: the measured y values
@@ -46,6 +46,9 @@ function [a, b, c, sigma_a, sigma_b, sigma_c] = getParams(x, y, sigma_y)
         sigma_c = sigma_A(1);
         sigma_b = sigma_A(2);
         sigma_a = sigma_A(3);
+
+        % Calculates squared chi:
+        chi = sum(((y - a * x.^2 - b * x - c) ./ sigma_y).^2);
     end
 end
 
